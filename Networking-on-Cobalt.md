@@ -16,7 +16,7 @@ This will obtain a new IP address. Everything should work now!
 ### The message "mTCP: IPADDR must be set" shows up when I run FTPSRV
 This means the DHCP program did not automatically obtain an IP address for some reason. Try running this command:
 ```
-\SYSTEM\BIN\DHCP
+LH \SYSTEM\BIN\DHCP -retries 10
 ```
 After the program is finished, try running FTPSRV again. If it still doesn't work, you'll have to manually set an IP address in the `MTCPCFG.TXT` file. You can do that by typing in this command:
 ```
