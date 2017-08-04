@@ -7,7 +7,11 @@ If you're running Cobalt in VirtualBox, you should check the Network settings. M
 
 ![Cobalt network settings](https://i.imgur.com/QqkdA65.png)
 
-You have to change 'Attached to' to 'Bridged Adapter,' so the FTP server is visible to other devices on your local network (including the host computer).
+You have to change 'Attached to' to 'Bridged Adapter,' so the FTP server is visible to other devices on your local network (including the host computer). After you change these settings, start up the Cobalt virtual machine and run this command:
+```
+LH \SYSTEM\BIN\DHCP -retries 10
+```
+This will obtain a new IP address. Everything should work now!
 
 ### The message "mTCP: IPADDR must be set" shows up when I run FTPSRV
 This means the DHCP program did not automatically obtain an IP address for some reason. Try running this command:
